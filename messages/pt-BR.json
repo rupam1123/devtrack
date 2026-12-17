@@ -2080,6 +2080,12 @@
     "publishError": "Não foi possível publicar seu perfil. Tente novamente em instantes."
   },
   "milestonePlanner": {
+    "syncWithGitHub": "Sincronizar com o GitHub",
+    "syncNow": "Sincronizar marcos",
+    "syncing": "Sincronizando…",
+    "lastSynced": "Última sincronização: {date}",
+    "syncError": "Não foi possível sincronizar a atividade do GitHub. Tente novamente.",
+    "syncRateLimited": "Limite de solicitações do GitHub atingido. Tente mais tarde.",
     "title": "Planejador de metas",
     "add": "Adicionar meta",
     "name": "Título",

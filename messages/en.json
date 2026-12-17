@@ -2080,6 +2080,12 @@
     "publishError": "Couldn't publish your profile. Try again in a moment."
   },
   "milestonePlanner": {
+    "syncWithGitHub": "Sync with GitHub",
+    "syncNow": "Sync milestones",
+    "syncing": "Syncing…",
+    "lastSynced": "Last synced: {date}",
+    "syncError": "GitHub activity could not be synced. Try again.",
+    "syncRateLimited": "GitHub rate limit reached. Try again later.",
     "title": "Milestone Planner",
     "add": "Add milestone",
     "name": "Title",
