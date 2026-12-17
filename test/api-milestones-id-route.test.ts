@@ -208,7 +208,9 @@ describe("/api/milestones/[id] route", () => {
       expect(data).toEqual({ error: "Milestone not found" });
 
       expect(mocks.supabaseFrom).toHaveBeenCalledWith("milestones");
-      expect(selectMock).toHaveBeenCalledWith("target_value");
+      expect(selectMock).toHaveBeenCalledWith(
+        "target_value, category, auto_sync"
+      );
       expect(eqIdMock).toHaveBeenCalledWith("id", "ms-not-found");
       expect(eqUserMock).toHaveBeenCalledWith("user_id", "user-123");
     });
@@ -239,9 +241,9 @@ describe("/api/milestones/[id] route", () => {
       const updateSelectMock = vi
         .fn()
         .mockReturnValue({ single: updateSingleMock });
-      const updateEqUser = vi
-        .fn()
-        .mockReturnValue({ select: updateSelectMock });
+      const updateEqUser = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({ select: updateSelectMock }),
+      });
       const updateEqId = vi.fn().mockReturnValue({ eq: updateEqUser });
       const updateMock = vi.fn().mockReturnValue({ eq: updateEqId });
 
@@ -295,9 +297,9 @@ describe("/api/milestones/[id] route", () => {
       const updateSelectMock = vi
         .fn()
         .mockReturnValue({ single: updateSingleMock });
-      const updateEqUser = vi
-        .fn()
-        .mockReturnValue({ select: updateSelectMock });
+      const updateEqUser = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({ select: updateSelectMock }),
+      });
       const updateEqId = vi.fn().mockReturnValue({ eq: updateEqUser });
       const updateMock = vi.fn().mockReturnValue({ eq: updateEqId });
 
@@ -349,9 +351,9 @@ describe("/api/milestones/[id] route", () => {
       const updateSelectMock = vi
         .fn()
         .mockReturnValue({ single: updateSingleMock });
-      const updateEqUser = vi
-        .fn()
-        .mockReturnValue({ select: updateSelectMock });
+      const updateEqUser = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({ select: updateSelectMock }),
+      });
       const updateEqId = vi.fn().mockReturnValue({ eq: updateEqUser });
       const updateMock = vi.fn().mockReturnValue({ eq: updateEqId });
 

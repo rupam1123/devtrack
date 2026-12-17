@@ -355,6 +355,7 @@ describe("POST /api/milestones", () => {
       current_value: 50,
       unit: "units",
       category: "custom",
+      auto_sync: false,
     });
     const { insertFn } = setupPostSupabase({ count: 1, inserted: created });
 
@@ -381,10 +382,11 @@ describe("POST /api/milestones", () => {
       unit: "units",
       target_date: "2026-12-31",
       category: "custom",
+      auto_sync: false,
     });
   });
 
-  it("creates a milestone with explicit valid category, unit, and currentValue", async () => {
+  it("creates a milestone with explicit valid category, unit, currentValue and opt-in", async () => {
     const created = buildMilestone({
       title: "30-Day Streak",
       description: "",
@@ -393,6 +395,7 @@ describe("POST /api/milestones", () => {
       unit: "days",
       target_date: "2026-06-30",
       category: "streak",
+      auto_sync: true,
     });
     const { insertFn } = setupPostSupabase({ count: 0, inserted: created });
 
@@ -404,6 +407,7 @@ describe("POST /api/milestones", () => {
         unit: "  days  ",
         targetDate: "2026-06-30",
         category: "streak",
+        autoSync: true,
       })
     );
 
@@ -418,6 +422,20 @@ describe("POST /api/milestones", () => {
       unit: "days",
       target_date: "2026-06-30",
       category: "streak",
+      auto_sync: true,
     });
+  });
+  it("rejects GitHub opt-in on custom milestones", async () => {
+    const res = await POST(
+      makePostRequest({
+        title: "Manual goal",
+        targetValue: 10,
+        targetDate: "2026-12-31",
+        category: "custom",
+        autoSync: true,
+      })
+    );
+    expect(res.status).toBe(400);
+    expect(mocks.supabaseFrom).not.toHaveBeenCalled();
   });
 });
